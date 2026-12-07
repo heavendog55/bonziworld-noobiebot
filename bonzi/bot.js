@@ -176,7 +176,7 @@ function useBot(text) {
     if (text === prefix + "help react") return botTalk(react);
 	if (text === prefix + "help misc") return botTalk(misc);
 	 /*im too lazy to write more jokes*/
-    if (text === prefix + "joke") return botTalk(["Why do they HTML HyperText? RTQEQUQEQTQEYQEQTQEYQEQTRQYQYQRRTQEQYQRQE. Sorry. I just had an epiphany of my own sad, sad existence.", "Why did the chicken cross the road? Ok, let's get serious. I'll let you in on a little secret the feds don't want you knowing. Phones have a secret \"Instant Charging\" feature, you can enable it by microwaving your phone. Or charge it. Don't microwave your phone or it will explode.","Here's a joke: Aqua CEO"][Math.floor(Math.random() * 4)]);
+    if (text === prefix + "joke") return botTalk(["Why do they call HTML HyperText? RTQEQUQEQTQEYQEQTQEYQEQTRQYQYQRRTQEQYQRQE. Sorry. I just had an epiphany of my own sad, sad existence.", "Why did the chicken cross the road? Ok, let's get serious. I'll let you in on a little secret the feds don't want you knowing. Phones have a secret \"Instant Charging\" feature, you can enable it by microwaving your phone. Or charge it. Don't microwave your phone or it will explode.","Here's a joke: Aqua CEO"][Math.floor(Math.random() * 4)]);
     if (text === prefix + "/j") return botcmd(`joke`);
     /*if (text === prefix + "bonzipasta") return botcmd(`triggered`);*/
     if (text === prefix + "fact") return botTalk("coming soon");
@@ -223,7 +223,7 @@ if (!usersPublic.get(quote.guid).name) return useBot(`${prefix}randomquote`);
         botcmd(`img https://files.catbox.moe/qkbzrk.jpeg`);
     }
     if (text === prefix + "source") {
-        botTalk(`-moved to ${prefix}links`);
+        botTalk(`-moved to ${prefix}github`);
     }
     if (text === prefix + "parrot") {
         botcmd(`img https://files.catbox.moe/9xklj5.jpeg`);
