@@ -175,10 +175,11 @@ function useBot(text) {
 	if (text === prefix + "help insult") return botTalk(insult)
     if (text === prefix + "help react") return botTalk(react);
 	if (text === prefix + "help misc") return botTalk(misc);
-    if (text === prefix + "joke") return botcmd(`joke`);
+	 /*im too lazy to write more jokes*/
+    if (text === prefix + "joke") return sendMsg(["Why do they HTML HyperText? RTQEQUQEQTQEYQEQTQEYQEQTRQYQYQRRTQEQYQRQE. Sorry. I just had an epiphany of my own sad, sad existence.", "Why did the chicken cross the road? Ok, let's get serious. I'll let you in on a little secret the feds don't want you knowing. Phones have a secret \"Instant Charging\" feature, you can enable it by microwaving your phone. Or charge it. Don't microwave your phone or it will explode.","Here's a joke: Aqua CEO"][Math.floor(Math.random() * 3)]);
     if (text === prefix + "/j") return botcmd(`joke`);
     /*if (text === prefix + "bonzipasta") return botcmd(`triggered`);*/
-    if (text === prefix + "fact") return botcmd(`fact`);
+    if (text === prefix + "fact") return botTalk("coming soon");
     if (text.startsWith(prefix + "why")) return botTalk(thewhys[Math.floor(Math.random() * thewhys.length)]);
     if (text === prefix + "france") return botcmd(`france`);
     if (text.startsWith(prefix + "hat")) return botcmd(`hat ${text.substring(prefix.length + 4)}`);
