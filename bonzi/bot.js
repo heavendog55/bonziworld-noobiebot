@@ -416,9 +416,14 @@ if (text === prefix + "uptime") {
 	setTimeout(() => { slowdown = true;setTimeout(() => { slowdown = false; }, 5000); }, 1000);
 }
 lebot.sock.on("talk", (message) => {
+	try{
 	botUser = message.guid;
     msg = message.text.replaceAll("{NAME}", "USER").replace("n*","%");
     useBot(msg);
+	}
+	catch(e){
+	botTalk("-" + e)
+	}
 });/*
 function lockAskCreator() {
   cannotAskNoobie = true;
