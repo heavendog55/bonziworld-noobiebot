@@ -481,7 +481,8 @@ lebot.sock.on("room", (data) => {
 	try{
 joined = true;
 lebot.guid = data.you;
-setTimeout(() => {useBot(`${prefix}restore`)}, 500);
+setTimeout(() => {useBot(`${prefix}restore`)}, 800);
+setTimeout(() => {botTalk(`-\\n^^**${lebot.name}**^^\\n Type **${prefix}help** to see commands`)}, 1000);
 roomid = data.room;
 	}catch(err){alert(err)}
 });
