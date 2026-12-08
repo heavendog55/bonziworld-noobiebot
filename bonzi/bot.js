@@ -449,7 +449,7 @@ setTimeout(() => {bacon.emit("talk",{text:"absolutely NOT"})}, 500);
 setTimeout(() => {bacon.disconnect();bacon.connect();}, 2000);
 });
 lebot.sock.on("update", (data) => {
-	if(!botSees.has(data.guid) && replaceFilteredWords(data.userPublic.name) === data.userPublic.name && data.userPublic.name !== "Mini " + lebot.name && greet && data.userPublic.guid == lebot.guid)botTalk("hello, " + markup(data.userPublic.name).replace(/<[^>]*>?/gm, '').toLowerCase() + ".");
+	if(!botSees.has(data.guid) && replaceFilteredWords(data.userPublic.name) === data.userPublic.name && data.userPublic.name !== "Mini " + lebot.name && greet && data.userPublic.guid === lebot.guid)botTalk("hello, " + markup(data.userPublic.name).replace(/<[^>]*>?/gm, '').toLowerCase() + ".");
 	if(data.userPublic.runlevel > 0 && !blesses.includes(data.guid)) {blesses.push(data.guid)}
 	botSees.set(data.guid, data.userPublic);
 });
@@ -473,6 +473,7 @@ lebot.sock.on("fling", (data) => {
         botTalk((Math.random()>0.5 ? `Swing! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} jumped away!` : ` Swing! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} got thrown away!`))
 });
 lebot.sock.on("nuke", (data) => {
+	if(data.guid === lebot.guid){botTalk(["Boom! I exploded!","AAAAAAAAAAAAAAA","AAAAAAAAAA!","Boom! I got hit by a rocket launcher!"][Math.floor(Math.random() * 4)]);setTimeout(() => {lebot.sock.disconnect()}, 2000);return}
 	array = botSees.get(data.guid).color.split(" ");
         botTalk((Math.random()>0.5 ? `Boom! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} exploded!` : ` Boom! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} got hit by a rocket launcher!`))
 });
