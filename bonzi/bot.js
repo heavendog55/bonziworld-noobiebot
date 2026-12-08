@@ -449,7 +449,7 @@ setTimeout(() => {bacon.emit("talk",{text:"absolutely NOT"})}, 500);
 setTimeout(() => {bacon.disconnect();bacon.connect();}, 2000);
 });
 lebot.sock.on("update", (data) => {
-	if(!botSees.has(data.guid) && replaceFilteredWords(data.userPublic.name) === data.userPublic.name && data.userPublic.name !== "Mini " + lebot.name && greet)botTalk("hello, " + markup(data.userPublic.name).replace(/<[^>]*>?/gm, '').toLowerCase() + ".");
+	if(!botSees.has(data.guid) && replaceFilteredWords(data.userPublic.name) === data.userPublic.name && data.userPublic.name !== "Mini " + lebot.name && greet && data.userPublic.guid == lebot.guid)botTalk("hello, " + markup(data.userPublic.name).replace(/<[^>]*>?/gm, '').toLowerCase() + ".");
 	if(data.userPublic.runlevel > 0 && !blesses.includes(data.guid)) {blesses.push(data.guid)}
 	botSees.set(data.guid, data.userPublic);
 });
@@ -482,7 +482,7 @@ lebot.sock.on("room", (data) => {
 joined = true;
 lebot.guid = data.you;
 setTimeout(() => {useBot(`${prefix}restore`)}, 800);
-setTimeout(() => {botTalk(`-\\n^^**${lebot.name}**^^\\n Type **${prefix}help** to see commands`)}, 1000);
+setTimeout(() => {botTalk(`-Type **${prefix}help** to see commands`)}, 1000);
 roomid = data.room;
 	}catch(err){alert(err)}
 });
