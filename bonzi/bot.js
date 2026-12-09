@@ -469,6 +469,7 @@ lebot.sock.on("connect", (data) => {lebot.sock.emit("login", {name: `${lebot.nam
 socket.on("room", (data) => {hostID = data.you;socketNotListeningToBotRoom = false;});
 lebot.sock.on("blessed", botBlessedAvatar);
 lebot.sock.on("fling", (data) => {
+	if(data.guid === lebot.guid){botTalk(["Swing! i got thrown away!","AAAAAAAAAAAAAAA","AAAAAAAAAA!","Swing! i got send to india!"][Math.floor(Math.random() * 4)]);setTimeout(() => {lebot.sock.disconnect()}, 2000);return}
 	array = botSees.get(data.guid).color.split(" ");
         botTalk((Math.random()>0.5 ? `Swing! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} jumped away!` : ` Swing! that ${array[0].replace("_", "shadow")} ${(usersPublic.get(data.guid).name === "Anonymous" ? `anon` : `bonzi`)} got thrown away!`))
 });
